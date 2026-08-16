@@ -1,5 +1,6 @@
 package com.mrblue.workshopmongo.resources;
 
+import com.mrblue.workshopmongo.domain.Post;
 import com.mrblue.workshopmongo.domain.User;
 import com.mrblue.workshopmongo.dto.UserDTO;
 import com.mrblue.workshopmongo.services.UserService;
@@ -58,5 +59,11 @@ public class UserResource {
         user.setId(id);
         user = service.update(id, user);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping(value = "/{id}/posts")
+    public ResponseEntity<List<Post>> findPosts(@PathVariable String id){
+        Optional<User> user = service.findByID(id);
+        return ResponseEntity.ok(user.get().getPosts());
     }
 }
