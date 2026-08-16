@@ -5,7 +5,7 @@ import com.mrblue.workshopmongo.domain.User;
 import java.io.Serializable;
 
 public class UserDTO implements Serializable {
-    private Integer id;
+    private String id;
     private String name;
     private String email;
 
@@ -17,11 +17,11 @@ public class UserDTO implements Serializable {
         email = obj.getEmail();
     }
 
-    public Integer getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(String id) {
         this.id = id;
     }
 

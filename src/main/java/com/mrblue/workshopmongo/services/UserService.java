@@ -1,6 +1,7 @@
 package com.mrblue.workshopmongo.services;
 
 import com.mrblue.workshopmongo.domain.User;
+import com.mrblue.workshopmongo.dto.UserDTO;
 import com.mrblue.workshopmongo.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,5 +21,13 @@ public class UserService {
 
     public Optional<User> findByID(Integer id){
         return repo.findById(id);
+    }
+
+    public User insert(User obj){
+        return repo.insert(obj);
+    }
+
+    public User fromDTO(UserDTO obj){
+        return new User(obj.getId(), obj.getName(), obj.getEmail());
     }
 }

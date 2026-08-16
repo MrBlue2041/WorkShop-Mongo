@@ -24,9 +24,9 @@ public class Instantiation implements CommandLineRunner {
 
         repository.deleteAll();
 
-        User maria = new User(1, "maria", "maria@gmail.com");
-        User jose = new User(2, "jose", "jose@gmail.com");
-        User tiao = new User(3, "tiao", "tiao@gmail.com");
+        User maria = new User(null, "maria", "maria@gmail.com");
+        User jose = new User(null, "jose", "jose@gmail.com");
+        User tiao = new User(null, "tiao", "tiao@gmail.com");
 
         repository.saveAll(Arrays.asList(maria, jose, tiao));
     }
