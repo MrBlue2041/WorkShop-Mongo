@@ -40,4 +40,18 @@ public class UserService {
     public User fromDTO(UserDTO obj){
         return new User(obj.getId(), obj.getName(), obj.getEmail());
     }
+
+    public User update(String id, User obj) {
+        User newObj = repo.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        updateData(newObj, obj);
+
+        return repo.save(newObj);
+    }
+
+    public void updateData(User newObj, User obj){
+        newObj.setName(obj.getName());
+        newObj.setEmail(obj.getEmail());
+    }
 }
