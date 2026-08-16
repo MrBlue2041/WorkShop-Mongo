@@ -33,11 +33,8 @@ public class UserResource {
     }
 
     @GetMapping(value = "/{id}")
-    public ResponseEntity<UserDTO> findByID(@PathVariable Integer id){
+        public ResponseEntity<UserDTO> findByID(@PathVariable String id){
         Optional<User> user = service.findByID(id);
-        if(user.isEmpty()){
-            throw new ObjectNotFoundException("Objeto nao encontrado.");
-        }
         return ResponseEntity.ok(new UserDTO(user.get()));
     }
 

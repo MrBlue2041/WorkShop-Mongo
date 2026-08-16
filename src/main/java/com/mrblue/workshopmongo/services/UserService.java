@@ -3,6 +3,7 @@ package com.mrblue.workshopmongo.services;
 import com.mrblue.workshopmongo.domain.User;
 import com.mrblue.workshopmongo.dto.UserDTO;
 import com.mrblue.workshopmongo.repository.UserRepository;
+import com.mrblue.workshopmongo.services.exception.ObjectNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -19,8 +20,12 @@ public class UserService {
         return repo.findAll();
     }
 
-    public Optional<User> findByID(Integer id){
-        return repo.findById(id);
+    public Optional<User> findByID(String id) {
+        Optional<User> user = repo.findById(Integer.valueOf(id));
+        if(user.isEmpty()){
+            throw new ObjectNotFoundException("Objeto nao encontrado.");
+        }
+        return user;
     }
 
     public User insert(User obj){
