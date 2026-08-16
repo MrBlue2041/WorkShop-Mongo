@@ -21,7 +21,7 @@ public class UserService {
     }
 
     public Optional<User> findByID(String id) {
-        Optional<User> user = repo.findById(Integer.valueOf(id));
+        Optional<User> user = repo.findById(id);
         if(user.isEmpty()){
             throw new ObjectNotFoundException("Objeto nao encontrado.");
         }
@@ -30,6 +30,11 @@ public class UserService {
 
     public User insert(User obj){
         return repo.insert(obj);
+    }
+
+    public void delete(String id){
+        findByID(id);
+        repo.deleteById(id);
     }
 
     public User fromDTO(UserDTO obj){
